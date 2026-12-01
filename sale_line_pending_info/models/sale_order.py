@@ -196,6 +196,13 @@ class SaleOrderLine(models.Model):
     )
     shipped_rate = fields.Float(compute="_compute_shipped_rate", store=True)
 
+    @api.depends(
+        "qty_delivered_method",
+        "product_uom_qty",
+        "qty_delivered",
+        "discount",
+        "price_unit",
+    )
     def _compute_qty_amount_pending_delivery(self):
         for line in self:
             qty_pending_delivery = amount_pending_delivery = 0
