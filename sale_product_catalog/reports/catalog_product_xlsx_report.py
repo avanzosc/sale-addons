@@ -139,7 +139,7 @@ class CatalogProductXlsx(models.AbstractModel):
             partner = partner.with_company(catalog.company_id)
 
         if catalog and catalog.commitment_date:
-            force_pricelist_date = catalog.commitment_date.date()
+            force_pricelist_date = catalog.commitment_date
         else:
             force_pricelist_date = datetime.today().date()
 

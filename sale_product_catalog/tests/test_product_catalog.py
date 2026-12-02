@@ -112,3 +112,63 @@ class TestProductCatalog(TransactionCase):
         """Moving a category updates the catalogs of its products."""
         self.child_category.parent_id = self.other_category
         self.assertNotIn(self.catalog, self.child_product.catalog_ids)
+
+    def test_catalog_computed_counts_and_pricelists(self):
+        """The catalog counts and pricelists are computed from its items."""
+        self.assertEqual(self.catalog.pricelist_item_count, 3)
+        self.assertEqual(self.catalog.pricelist_ids, self.pricelist)
+
+    def test_get_product_templates_filtered_by_pricelist(self):
+        """Only the items of the given pricelist are taken into account."""
+        other_pricelist = self.env["product.pricelist"].create(
+            {"name": "Other pricelist"}
+        )
+        self.assertFalse(self.catalog._get_product_templates(other_pricelist))
+        self.assertEqual(
+            self.catalog._get_product_templates(self.pricelist),
+            self.catalog.product_tmpl_ids,
+        )
+
+    def test_action_open_pricelist_items(self):
+        """The action opens the pricelist items linked to the catalog."""
+        action = self.catalog.action_open_pricelist_items()
+        item_ids = self.catalog.pricelist_item_ids.ids
+        self.assertTrue(
+            any(
+                domain[0] == "id"
+                and domain[1] == "in"
+                and set(domain[2]) == set(item_ids)
+                for domain in action["domain"]
+                if isinstance(domain, list | tuple) and len(domain) == 3
+            )
+        )
+        self.assertEqual(action["context"]["search_default_ongoing_price"], 1)
+
+    def test_action_open_product_templates(self):
+        """The action opens the product templates of the catalog."""
+        action = self.catalog.action_open_product_templates()
+        template_ids = self.catalog.product_tmpl_ids.ids
+        self.assertTrue(
+            any(
+                domain[0] == "id"
+                and domain[1] == "in"
+                and set(domain[2]) == set(template_ids)
+                for domain in action["domain"]
+                if isinstance(domain, list | tuple) and len(domain) == 3
+            )
+        )
+
+    def test_sale_order_catalogs_from_order_lines(self):
+        """The sale order gets the catalogs and prebook flag of its lines."""
+        partner = self.env["res.partner"].create({"name": "Catalog customer"})
+        order = self.env["sale.order"].create({"partner_id": partner.id})
+        self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.variant_product.id,
+                "product_uom_qty": 1.0,
+                "catalog_id": self.catalog.id,
+            }
+        )
+        self.assertEqual(order.catalog_ids, self.catalog)
+        self.assertFalse(order.is_prebook)
