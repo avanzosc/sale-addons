@@ -11,7 +11,7 @@ class StockRule(models.Model):
         product_id,
         product_qty,
         product_uom,
-        location_dest_id,
+        location_id,
         name,
         origin,
         company_id,
@@ -21,17 +21,20 @@ class StockRule(models.Model):
             product_id,
             product_qty,
             product_uom,
-            location_dest_id,
+            location_id,
             name,
             origin,
             company_id,
             values,
         )
-        if values.get("sale_line_id"):
+        if values.get("sale_line_id", False):
             sale_line = (
                 self.env["sale.order.line"].sudo().browse(values.get("sale_line_id"))
             )
-            picking_type = sale_line.order_id.type_id.picking_type_id
+            picking_type = (
+                sale_line.order_id.type_id
+                and sale_line.order_id.type_id.picking_type_id
+            )
             if picking_type:
                 res.update(
                     {
