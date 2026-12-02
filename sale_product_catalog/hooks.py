@@ -3,6 +3,7 @@
 
 import logging
 
+from openupgradelib import openupgrade
 from psycopg2 import sql as psql
 
 _logger = logging.getLogger(__name__)
@@ -21,14 +22,6 @@ _CATALOG_COLUMNS = [
     "create_date",
     "write_date",
 ]
-
-
-def _table_exists(cr, name):
-    cr.execute(
-        "SELECT EXISTS (SELECT FROM information_schema.tables WHERE table_name = %s)",
-        (name,),
-    )
-    return cr.fetchone()[0]
 
 
 def _columns_in_table(cr, table, wanted):
@@ -75,47 +68,32 @@ def _drop_fks_to_table(cr, referenced_table):
         )
 
 
+def migrate_rename_model_product_catalog_web(env):
+    if openupgrade.table_exists(env.cr, "product_catalog_web"):
+        model_renames = [
+            ("product.catalog.web", "product_catalog"),
+        ]
+        openupgrade.rename_models(env.cr, model_renames)
+        tables_renames = [("product_catalog_web", "product_catalog")]
+        openupgrade.rename_tables(env.cr, tables_renames)
+
+
 def pre_init_hook(env):
-    cr = env.cr
-
-    if not _table_exists(cr, "product_catalog_web"):
-        return
-
-    if _table_exists(cr, "product_catalog"):
-        _logger.warning(
-            "sale_product_catalog: product_catalog already exists — "
-            "skipping v12 data migration."
-        )
-        return
-
-    _drop_fks_to_table(cr, "product_catalog_web")
-    cols = _columns_in_table(cr, "product_catalog_web", _CATALOG_COLUMNS)
-    col_sql = psql.SQL(", ").join(psql.Identifier(c) for c in cols)
-
-    cr.execute(
-        psql.SQL(
-            "CREATE TABLE product_catalog AS SELECT {cols} FROM product_catalog_web"
-        ).format(cols=col_sql)
-    )
-    cr.execute("ALTER TABLE product_catalog ADD PRIMARY KEY (id)")
-    cr.execute("CREATE SEQUENCE IF NOT EXISTS product_catalog_id_seq")
-    cr.execute(
-        "SELECT setval('product_catalog_id_seq', "
-        "COALESCE((SELECT MAX(id) FROM product_catalog), 1))"
-    )
-    cr.execute(
-        "ALTER TABLE product_catalog ALTER COLUMN id "
-        "SET DEFAULT nextval('product_catalog_id_seq'::regclass)"
-    )
-    _logger.info(
-        "sale_product_catalog: created product_catalog from product_catalog_web "
-        "(columns: %s)",
-        ", ".join(cols),
-    )
+    migrate_rename_model_product_catalog_web(env)
 
 
 def post_init_hook(env):
     cr = env.cr
+
+    if openupgrade.column_exists(env.cr, "sale_order", "catalog_id"):
+        openupgrade.logged_query(
+            env.cr,
+            """
+            UPDATE sale_order_line sol SET catalog_id = (
+                SELECT catalog_id FROM sale_order so WHERE so.id = sol.order_id
+            );
+            """,
+        )
 
     cr.execute(
         """
@@ -134,9 +112,9 @@ def post_init_hook(env):
         cr.rowcount,
     )
 
-    if not _table_exists(cr, "catalog_web_product_pricelist_rel"):
+    if not openupgrade.table_exists(cr, "catalog_web_product_pricelist_rel"):
         return
-    if not _table_exists(cr, "catalog_web_product_template_rel"):
+    if not openupgrade.table_exists(cr, "catalog_web_product_template_rel"):
         _logger.warning(
             "sale_product_catalog: catalog_web_product_template_rel not found — "
             "skipping pricelist item migration."

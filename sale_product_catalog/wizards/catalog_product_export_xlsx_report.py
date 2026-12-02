@@ -27,5 +27,6 @@ class ExportEducationRecordReport(models.TransientModel):
                 "partner_id": self.partner_id.id,
                 "catalog_id": self.catalog_id.id,
             },
+            config=False,
         )
         return report_action
