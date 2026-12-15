@@ -9,6 +9,7 @@
     <field name="arch" type="xml">
       <field name="write_date" position="after">
         <field name="date_order" optional="hide" />
+        <field name="commitment_date" optional="show" />
       </field>
     </field>
   </record>
@@ -17,11 +18,24 @@
     <field name="model">sale.order.line</field>
     <field name="inherit_id" ref="sale_order_line_input.view_sales_order_line_filter" />
     <field name="arch" type="xml">
+      <filter name="invoice_related" position="after">
+        <separator />
+        <filter
+          name="filter_commitment_date"
+          string="Delivery Date"
+          date="commitment_date"
+        />
+      </filter>
       <filter name="invoice_status" position="after">
         <filter
           name="group_date_order"
           string="Order Date"
           context="{'group_by': 'date_order'}"
+        />
+        <filter
+          name="group_commitment_date"
+          string="Delivery Date"
+          context="{'group_by': 'commitment_date'}"
         />
       </filter>
     </field>
