@@ -2,16 +2,35 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 import logging
+import re
 from datetime import datetime
 
 from odoo import fields, models
 
 _logger = logging.getLogger(__name__)
 
+INVALID_SHEET_CHARS = re.compile(r"[\[\]:*?/\\]")
+MAX_SHEET_NAME_LEN = 31
+
 
 class EducationGroupXlsx(models.AbstractModel):
     _name = "report.catalog.product_xlsx"
     _inherit = "report.report_xlsx.abstract"
+
+    def _get_worksheet_name(self, name, used_names):
+        """Return a worksheet name accepted by xlsxwriter: no invalid
+        characters, at most 31 characters and unique (case-insensitive)
+        within the workbook."""
+        name = INVALID_SHEET_CHARS.sub("_", name or "").strip("'") or "Catalog"
+        base = name[:MAX_SHEET_NAME_LEN]
+        candidate = base
+        counter = 1
+        while candidate.lower() in used_names:
+            suffix = f" ({counter})"
+            candidate = base[: MAX_SHEET_NAME_LEN - len(suffix)] + suffix
+            counter += 1
+        used_names.add(candidate.lower())
+        return candidate
 
     def generate_xlsx_report(self, workbook, data, objects):
         data = data or {}
@@ -37,8 +56,11 @@ class EducationGroupXlsx(models.AbstractModel):
             }
         )
         table_detail_right_num.set_num_format("#,##0.00")
+        used_sheet_names = set()
         for catalog in objects:
-            worksheet = workbook.add_worksheet(catalog.display_name)
+            worksheet = workbook.add_worksheet(
+                self._get_worksheet_name(catalog.display_name, used_sheet_names)
+            )
 
             worksheet.write(0, 0, "Product", table_header)
             worksheet.write(0, 1, "EAN code", table_header)

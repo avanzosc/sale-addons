@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import fields, models
+from odoo.tools.safe_eval import safe_eval
 
 
 class SaleProductAttributeReport(models.TransientModel):
@@ -28,15 +29,17 @@ class SaleProductAttributeReport(models.TransientModel):
     )
 
     def open_report(self):
-        action = self.env.ref(
-            "sale_report_product_attributes." "action_product_attribute_sale_report"
+        vals = self.env["ir.actions.actions"]._for_xml_id(
+            "sale_report_product_attributes.action_product_attribute_sale_report"
         )
-        vals = action.read()[0]
-        context1 = {
-            "year_select": self.year_select,
-            "catalog_id": self.catalog_id,
-            "internal_product_category_id": self.internal_product_category_id,
-            "product_category_id": self.product_category_id,
-        }
-        vals["context"] = context1
+        context = safe_eval(vals.get("context") or "{}")
+        context.update(
+            {
+                "year_select": self.year_select,
+                "catalog_id": self.catalog_id.id,
+                "internal_product_category_id": self.internal_product_category_id.id,
+                "product_category_id": self.product_category_id.id,
+            }
+        )
+        vals["context"] = context
         return vals
