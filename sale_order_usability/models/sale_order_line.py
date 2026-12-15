@@ -10,3 +10,11 @@ class SaleOrderLine(models.Model):
     date_order = fields.Datetime(
         related="order_id.date_order", store=True, readonly=True, index=True, copy=False
     )
+    commitment_date = fields.Datetime(
+        string="Delivery Date",
+        related="order_id.commitment_date",
+        store=True,
+        readonly=True,
+        index=True,
+        copy=False,
+    )
