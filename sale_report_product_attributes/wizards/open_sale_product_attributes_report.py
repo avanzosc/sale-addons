@@ -19,7 +19,7 @@ class SaleProductAttributeReport(models.TransientModel):
     )
     catalog_id = fields.Many2one(
         string="Catalogue",
-        comodel_name="product.catalog.web",
+        comodel_name="product.catalog",
     )
     internal_product_category_id = fields.Many2one(
         string="Internal Product Category",

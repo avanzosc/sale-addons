@@ -13,7 +13,7 @@ class ProductAttributeSaleReport(models.Model):
     order_line_id = fields.Many2one("sale.order.line", "Order Line")
     order_id = fields.Many2one("sale.order", "Order")
     date_order = fields.Datetime(string="Date")
-    catalog_id = fields.Many2one("product.catalog.web", "Catalogue")
+    catalog_id = fields.Many2one("product.catalog", "Catalogue")
     product_id = fields.Many2one(comodel_name="product.product", string="Product")
     product_tmpl_id = fields.Many2one("product.template", "Product Template")
     internal_product_category_id = fields.Many2one(
@@ -40,7 +40,7 @@ class ProductAttributeSaleReport(models.Model):
                 ol.id AS order_line_id,
                 so.id AS order_id,
                 so.date_order AS date_order,
-                so.catalog_id AS catalog_id,
+                ol.catalog_id AS catalog_id,
                 p.id AS product_id,
                 pt.id AS product_tmpl_id,
                 pt.internal_category_id AS internal_product_category_id,

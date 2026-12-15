@@ -1,8 +1,8 @@
 from odoo import _, models
 
 
-class ProductCatalogWeb(models.Model):
-    _inherit = "product.catalog.web"
+class ProductCatalog(models.Model):
+    _inherit = "product.catalog"
 
     def button_open_product_catalog_product_attrs(self):
         self.ensure_one()
