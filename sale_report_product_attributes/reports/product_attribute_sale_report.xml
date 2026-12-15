@@ -8,6 +8,7 @@
         <field name="attribute_id" type="col" />
         <field name="attribute_value_id" type="col" />
         <field name="product_uom_qty" type="measure" />
+        <field name="line_qty" invisible="1" />
       </pivot>
     </field>
   </record>
@@ -19,6 +20,7 @@
         <field name="product_id" />
         <field name="attribute_id" />
         <field name="attribute_value_id" />
+        <field name="product_uom_qty" sum="Total" />
       </list>
     </field>
   </record>
@@ -26,8 +28,13 @@
     <field name="model">product.attribute.sale.report</field>
     <field name="arch" type="xml">
       <search>
+        <field name="order_id" />
         <field name="order_line_id" />
         <field name="product_id" />
+        <field name="product_tmpl_id" />
+        <field name="catalog_id" />
+        <field name="internal_product_category_id" />
+        <field name="product_category_id" />
         <field name="attribute_id" />
         <field name="attribute_value_id" />
         <filter
@@ -35,6 +42,29 @@
           string="Last month"
           domain="[('date_order', '&gt;', (context_today()-relativedelta(months=1)).strftime('%Y-%m-%d'))]"
         />
+        <filter name="filter_date_order" date="date_order" />
+        <group expand="0" string="Group By">
+          <filter
+            name="group_catalog"
+            string="Catalogue"
+            context="{'group_by': 'catalog_id'}"
+          />
+          <filter
+            name="group_product_category"
+            string="Product Category"
+            context="{'group_by': 'product_category_id'}"
+          />
+          <filter
+            name="group_internal_category"
+            string="Internal Product Category"
+            context="{'group_by': 'internal_product_category_id'}"
+          />
+          <filter
+            name="group_date_order"
+            string="Order Date"
+            context="{'group_by': 'date_order'}"
+          />
+        </group>
       </search>
     </field>
   </record>
