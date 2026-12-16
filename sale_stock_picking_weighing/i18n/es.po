@@ -1,0 +1,129 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* sale_stock_picking_weighing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: \n"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order__weighing_start_date
+msgid "Start Date"
+msgstr "Fecha inicio"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order__weighing_start_hour
+msgid "Start Hour"
+msgstr "Hora inicio"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order__weighing_end_date
+msgid "End Date"
+msgstr "Fecha fin"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order__weighing_end_hour
+msgid "End Hour"
+msgstr "Hora fin"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order_line__tare
+msgid "Tare"
+msgstr "Tara"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order_line__weighing_discount
+msgid "Weight Discount"
+msgstr "Descuento peso"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,help:sale_stock_picking_weighing.field_sale_order_line__weighing_discount
+msgid "Weight discounted from the quantity. It must be lower than the tare."
+msgstr "Peso que se descuenta de la cantidad. Tiene que ser menor que la tara."
+
+#. module: sale_stock_picking_weighing
+#: code:addons/sale_stock_picking_weighing/models/sale_order_line.py:0
+#, python-format
+msgid "The weight discount cannot be negative."
+msgstr "El descuento de peso no puede ser negativo."
+
+#. module: sale_stock_picking_weighing
+#: code:addons/sale_stock_picking_weighing/models/sale_order_line.py:0
+#, python-format
+msgid "The weight discount of %(product)s must be lower than the tare: enter the tare first."
+msgstr "El descuento de peso de %(product)s tiene que ser menor que la tara: mete primero la tara."
+
+#. module: sale_stock_picking_weighing
+#: code:addons/sale_stock_picking_weighing/models/sale_order_line.py:0
+#, python-format
+msgid "The tare weight cannot exceed the DeCA weight."
+msgstr "La tara no puede superar el peso DECA."
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order_line__picked
+msgid "Picked"
+msgstr "Recolectado"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,help:sale_stock_picking_weighing.field_sale_order_line__picked
+msgid "The moves of the line are picked with its quantity."
+msgstr "Los movimientos de la línea se marcan como recolectados con su cantidad."
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order__weighing_state
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "Weighing State"
+msgstr "Estado pesaje"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,field_description:sale_stock_picking_weighing.field_sale_order__weighing_color
+msgid "Color"
+msgstr "Color"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields.selection,name:sale_stock_picking_weighing.selection__sale_order__weighing_state__grey
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "New"
+msgstr "Nuevo"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields.selection,name:sale_stock_picking_weighing.selection__sale_order__weighing_state__green
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "Weighing"
+msgstr "Pesando"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields.selection,name:sale_stock_picking_weighing.selection__sale_order__weighing_state__yellow
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "Discounts"
+msgstr "Descuentos"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields.selection,name:sale_stock_picking_weighing.selection__sale_order__weighing_state__purple
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "Reviewed"
+msgstr "Revisado"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields.selection,name:sale_stock_picking_weighing.selection__sale_order__weighing_state__blue
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "Done"
+msgstr "Finalizado"
+
+#. module: sale_stock_picking_weighing
+#: model:ir.model.fields,help:sale_stock_picking_weighing.field_sale_order__weighing_state
+msgid "Grey: no line has DeCA weight.\nGreen: the truck is being weighed, a line has DeCA weight.\nYellow: the truck is weighed, all the lines have DeCA weight and tare.\nPurple: all the lines are counted, they are all picked.\nBlue: the transfers of the order are done."
+msgstr "Gris: ninguna línea tiene peso DECA.\nVerde: el camión se está pesando, alguna línea tiene peso DECA.\nAmarillo: el camión está pesado, todas las líneas tienen peso DECA y tara.\nMorado: todas las líneas están contadas, todas están recolectadas.\nAzul: los albaranes del pedido están realizados."
+
+#. module: sale_stock_picking_weighing
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_order_form
+msgid "Pick All"
+msgstr "Recolectar todo"
