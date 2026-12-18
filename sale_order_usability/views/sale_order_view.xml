@@ -28,14 +28,56 @@
     <field name="inherit_id" ref="sale.view_sales_order_filter" />
     <field name="priority">100</field>
     <field name="arch" type="xml">
-      <field name="order_line" position="replace">
+      <!-- The product search of sale: other modules may add more order_line fields -->
+      <xpath
+        expr="//field[@name='order_line'][contains(@filter_domain, 'order_line.product_id')]"
+        position="replace"
+      >
         <field name="origin" />
         <field
           name="order_line"
           string="Product/Line description"
           filter_domain="['|', ('order_line.product_id', 'ilike', self), ('order_line.name', 'ilike', self)]"
         />
-      </field>
+      </xpath>
+      <filter name="order_month" position="before">
+        <filter
+          string="Delivery Date"
+          name="group_by_commitment_date"
+          domain="[]"
+          context="{'group_by': 'commitment_date'}"
+        />
+      </filter>
+    </field>
+  </record>
+
+  <!-- Before the create date filter of quotations and the order date filter of
+       sale orders. -->
+  <record id="sale_order_view_search_inherit_quotation" model="ir.ui.view">
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation" />
+    <field name="arch" type="xml">
+      <filter name="filter_create_date" position="before">
+        <filter
+          string="Delivery Date"
+          name="filter_commitment_date"
+          date="commitment_date"
+        />
+      </filter>
+    </field>
+  </record>
+
+  <record id="sale_order_view_search_inherit_sale" model="ir.ui.view">
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.sale_order_view_search_inherit_sale" />
+    <field name="arch" type="xml">
+      <filter name="order_date" position="before">
+        <filter
+          string="Delivery Date"
+          name="filter_commitment_date"
+          date="commitment_date"
+        />
+      </filter>
     </field>
   </record>
 </odoo>

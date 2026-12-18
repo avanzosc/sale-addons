@@ -14,6 +14,9 @@ Key Features
 - Shows the order date in **Sale Orders** and **Sale Order Lines** tree views.
 - Adds filtering and grouping by order date in the search view of sale order lines.
 - Improves search by product or line description, including the `origin` of the order.
+- Adds filtering and grouping by delivery date in the search view of sale orders.
+- Adds `commitment_date` (delivery date) field to **Sale Order Lines**, reflecting the
+  parent order's delivery date, with its column, filter and grouping.
 
 Configuration
 =============
