@@ -9,8 +9,6 @@ Sale order type picking
 * New field "Operation type" in sale order types. When a sales order is
   confirmed, the picking of the type defined in the sales order type, will be
   created with its locations and sequence.
-* New field "Delivery method" in sale order types. When you select the type
-  in the sale order form, the "Delivery method" is brought to the sales order.
 
 
 Bug Tracker
