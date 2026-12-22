@@ -9,7 +9,6 @@
           name="picking_type_id"
           domain="[('warehouse_id', '=', warehouse_id),('code', '=', 'outgoing')]"
         />
-        <field name="carrier_id" />
       </field>
     </field>
   </record>
@@ -19,7 +18,6 @@
     <field name="arch" type="xml">
       <field name="warehouse_id" position="after">
         <field name="picking_type_id" />
-        <field name="carrier_id" />
       </field>
     </field>
   </record>
@@ -29,7 +27,6 @@
     <field name="arch" type="xml">
       <field name="warehouse_id" position="after">
         <field name="picking_type_id" />
-        <field name="carrier_id" />
       </field>
       <filter name="warehouse" position="after">
         <filter
@@ -37,12 +34,6 @@
           string="Type operation"
           domain="[]"
           context="{'group_by':'picking_type_id'}"
-        />
-        <filter
-          name="carrier"
-          string="Delivery method"
-          domain="[]"
-          context="{'group_by':'carrier_id'}"
         />
       </filter>
     </field>
