@@ -7,7 +7,7 @@
     "category": "Sales Management",
     "version": "18.0.1.0.0",
     "license": "AGPL-3",
-    "depends": ["sale_order_type", "delivery"],
+    "depends": ["sale_order_type"],
     "data": [
         "views/sale_order_type_views.xml",
     ],

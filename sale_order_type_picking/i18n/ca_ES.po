@@ -16,17 +16,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: sale_order_type_picking
-#: model:ir.model.fields,field_description:sale_order_type_picking.field_sale_order_type__carrier_id
-#: model_terms:ir.ui.view,arch_db:sale_order_type_picking.sot_sale_order_type_search_view
-msgid "Delivery method"
-msgstr ""
-
-#. module: sale_order_type_picking
-#: model:ir.model,name:sale_order_type_picking.model_sale_order
-msgid "Sale Order"
-msgstr ""
-
-#. module: sale_order_type_picking
 #: model:ir.model,name:sale_order_type_picking.model_stock_rule
 msgid "Stock Rule"
 msgstr "Regla d'estoc"
