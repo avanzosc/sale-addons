@@ -9,6 +9,3 @@ class SaleOrderType(models.Model):
     picking_type_id = fields.Many2one(
         string="Type operation", comodel_name="stock.picking.type"
     )
-    carrier_id = fields.Many2one(
-        string="Delivery method", comodel_name="delivery.carrier"
-    )
