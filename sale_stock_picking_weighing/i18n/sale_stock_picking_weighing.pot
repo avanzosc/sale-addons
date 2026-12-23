@@ -107,7 +107,6 @@ msgstr ""
 
 #. module: sale_stock_picking_weighing
 #: model:ir.model.fields.selection,name:sale_stock_picking_weighing.selection__sale_order__weighing_state__purple
-#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
 msgid "Reviewed"
 msgstr ""
 
@@ -125,4 +124,9 @@ msgstr ""
 #. module: sale_stock_picking_weighing
 #: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_order_form
 msgid "Pick All"
+msgstr ""
+
+#. module: sale_stock_picking_weighing
+#: model_terms:ir.ui.view,arch_db:sale_stock_picking_weighing.view_sales_order_filter
+msgid "Weighing reviewed"
 msgstr ""
