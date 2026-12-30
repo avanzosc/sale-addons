@@ -12,6 +12,7 @@
         "sale_order_line_menu",
         "sale_stock",
     ],
+    "external_dependencies": {"python": ["openupgradelib"]},
     "data": [
         "views/sale_order_view.xml",
         "views/sale_order_line_view.xml",
