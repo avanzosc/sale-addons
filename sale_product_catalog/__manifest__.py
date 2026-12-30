@@ -10,11 +10,13 @@
     "author": "AvanzOSC",
     "depends": [
         "product",
+        "product_brand",
         "product_pricelist_item_menu",
         "sale",
         "stock",
         "report_xlsx",
     ],
+    "external_dependencies": {"python": ["openupgradelib"]},
     "data": [
         "security/sale_product_catalog_groups.xml",
         "security/product_catalog_rules.xml",

@@ -71,7 +71,7 @@ def _drop_fks_to_table(cr, referenced_table):
 def migrate_rename_model_product_catalog_web(env):
     if openupgrade.table_exists(env.cr, "product_catalog_web"):
         model_renames = [
-            ("product.catalog.web", "product_catalog"),
+            ("product.catalog.web", "product.catalog"),
         ]
         openupgrade.rename_models(env.cr, model_renames)
         tables_renames = [("product_catalog_web", "product_catalog")]
