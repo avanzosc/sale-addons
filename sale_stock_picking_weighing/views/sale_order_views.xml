@@ -117,7 +117,7 @@
           domain="[('weighing_state', '=', 'yellow')]"
         />
         <filter
-          string="Reviewed"
+          string="Weighing reviewed"
           name="weighing_state_purple"
           domain="[('weighing_state', '=', 'purple')]"
         />

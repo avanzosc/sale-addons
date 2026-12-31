@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 {
     "name": "Sale Stock Picking Weighing",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "summary": "Manage gross, tare and net weights in sale orders.",
     "category": "Sales/Sales",
     "license": "AGPL-3",
